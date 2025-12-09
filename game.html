@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAND GIFT LOTTERY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: 日本語とゲームっぽいフォント -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Press+Start+2P&family=Cinzel:wght@700;900&family=Russo+One&family=M+PLUS+Rounded+1c:wght@800&family=Zen+Antique+Soft&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow: hidden;
+            background-color: #000;
+            color: white;
+        }
+        
+        /* --- UTILITIES & ANIMATIONS --- */
+        .text-shadow-sm { text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .text-shadow-md { text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .text-shadow-lg { text-shadow: 4px 4px 8px rgba(0,0,0,0.9); }
+        .text-outline { -webkit-text-stroke: 1px black; }
+        .text-outline-2 { -webkit-text-stroke: 2px black; }
+        .text-outline-white { -webkit-text-stroke: 1px white; }
+
+        @keyframes blink { 0%, 100% { border-color: transparent; } 50% { border-color: white; } }
+        .cursor-blink { border-right: 2px solid white; animation: blink 1s step-end infinite; }
+        
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .pop-in { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); } 20%, 40%, 60%, 80% { transform: translateX(5px); } }
+
+        /* --- THEME SPECIFIC --- */
+        .font-pixel { font-family: 'Press Start 2P', cursive; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-russo { font-family: 'Russo One', sans-serif; }
+        .font-rounded { font-family: 'M PLUS Rounded 1c', sans-serif; }
+        .font-antique { font-family: 'Zen Antique Soft', serif; }
+
+        /* LoL */
+        .lol-bg { background: radial-gradient(circle, #1e2328 0%, #091428 100%); }
+        .lol-gold { color: #f0e6d2; text-shadow: 0 0 5px #c8aa6e; }
+        .lol-btn-style { border: 2px solid #c8aa6e; background: linear-gradient(to bottom, #1e2328, #13171d); color: #cdbe91; }
+        .lol-btn-style:hover { background: linear-gradient(to bottom, #2a313a, #1e2328); color: #f0e6d2; box-shadow: 0 0 15px rgba(200, 170, 110, 0.3); }
+
+        /* Rocket League */
+        .rl-chat { animation: chatSlide 4s forwards; }
+        @keyframes chatSlide { 0% { transform: translateX(-100%); opacity: 0; } 10% { transform: translateX(0); opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* Phasmophobia */
+        .phasmo-noise { position: relative; }
+        .phasmo-noise::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; z-index: 50; }
+        
+        .glitch { position: relative; display: inline-block; }
+        .glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; }
+        .glitch::before { left: 2px; text-shadow: -1px 0 red; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim-1 2.5s infinite linear alternate-reverse; }
+        .glitch::after { left: -2px; text-shadow: -1px 0 blue; clip: rect(85px, 550px, 140px, 0); animation: glitch-anim-2 3s infinite linear alternate-reverse; }
+        @keyframes glitch-anim-1 { 0% { clip: rect(10px, 9999px, 30px, 0); } 100% { clip: rect(80px, 9999px, 120px, 0); } }
+        @keyframes glitch-anim-2 { 0% { clip: rect(60px, 9999px, 90px, 0); } 100% { clip: rect(10px, 9999px, 50px, 0); } }
+
+        /* Mario Kart */
+        .mk-rainbow { background: linear-gradient(135deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff); background-size: 200% 200%; animation: rainbow 1s ease infinite; }
+        @keyframes rainbow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .mk-roulette { animation: spin 0.05s linear infinite; }
+        @keyframes spin { 0% { transform: translateY(0); } 50% { transform: translateY(-2px); } 100% { transform: translateY(2px); } }
+
+        /* Puyo */
+        .puyo-bounce { animation: puyoBounce 0.6s infinite alternate; }
+        @keyframes puyoBounce { 0% { transform: scale(1, 1) translateY(0); } 100% { transform: scale(1.1, 0.9) translateY(5px); } }
+
+        /* Scrollbar */
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.3); border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body class="h-screen w-screen bg-black text-white select-none">
+
+    <!-- GAME STAGE -->
+    <div id="game-stage" class="w-full h-full relative flex flex-col items-center justify-center overflow-hidden">
+        <!-- Initial Loading -->
+        <div class="text-center font-russo animate-pulse">
+            <h1 class="text-4xl text-cyan-400">SYSTEM BOOT...</h1>
+            <p class="text-gray-500 mt-2">Loading Assets</p>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const members = [
+            "こうすけ", "おぎの", "しょうき", "くっちー", "かた", 
+            "てんま", "しんご", "だいまる", "のだ", "こやま", 
+            "つよし", "坂本りゅうううううううううたろう", "藤森の戦犯"
+        ];
+        
+        let shuffledPairs = [];
+        let currentPlayerIndex = 0;
+        
+        // Themes pool
+        const themes = [
+            'lol_accept', 'lol_banpick', 'lol_victory',
+            'rocket_league', 'phasmophobia', 'proseka',
+            'mariokart', 'pokemon', 'shadowverse',
+            'eldenring', 'uno', 'puyopuyo', 'discord'
+        ];
+        let shuffledThemes = [];
+
+        // --- CORE FUNCTIONS ---
+
+        function initGame() {
+            // 1. Shuffle Members (Derangement Logic)
+            let givers = [...members];
+            let receivers = [...members];
+            let success = false;
+            
+            // Retry until no one gets themselves
+            while (!success) {
+                // Fisher-Yates Shuffle
+                for (let i = receivers.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+                }
+                
+                let conflict = false;
+                for (let i = 0; i < givers.length; i++) {
+                    if (givers[i] === receivers[i]) {
+                        conflict = true;
+                        break;
+                    }
+                }
+                if (!conflict) success = true;
+            }
+
+            shuffledPairs = givers.map((giver, i) => ({ giver, receiver: receivers[i] }));
+            currentPlayerIndex = 0;
+            
+            // 2. Shuffle Themes
+            shuffledThemes = [...themes];
+            for (let i = shuffledThemes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledThemes[i], shuffledThemes[j]] = [shuffledThemes[j], shuffledThemes[i]];
+            }
+
+            showNextPlayerScreen();
+        }
+
+        function showNextPlayerScreen() {
+            const stage = document.getElementById('game-stage');
+            stage.innerHTML = ''; 
+
+            if (currentPlayerIndex >= shuffledPairs.length) {
+                showFinalResults();
+                return;
+            }
+
+            const current = shuffledPairs[currentPlayerIndex];
+            
+            // NEXT PLAYER SCREEN
+            const div = document.createElement('div');
+            div.className = "w-full h-full flex flex-col items-center justify-center bg-[#0d1117] text-white fade-in font-russo relative overflow-hidden";
+            div.innerHTML = `
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+                
+                <!-- Decoration Circles -->
+                <div class="absolute -top-20 -left-20 w-96 h-96 bg-purple-600/30 rounded-full blur-[100px] animate-pulse"></div>
+                <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-blue-600/30 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s"></div>
+
+                <div class="z-10 text-center px-4 w-full max-w-4xl">
+                    <div class="text-xl mb-6 text-cyan-400 tracking-[0.3em] font-bold border-b border-cyan-400/30 pb-2 inline-block">NEXT TURN</div>
+                    
+                    <h2 class="text-5xl md:text-7xl font-bold mb-12 text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.4)] leading-tight font-sans">
+                        ${current.giver}
+                    </h2>
+                    
+                    <p class="mb-10 text-gray-400 text-sm md:text-base font-sans">準備ができたらボタンを押して、運命の相手を決めろ</p>
+                    
+                    <button id="start-draw-btn" class="group relative px-12 py-5 bg-transparent overflow-hidden rounded-full font-bold text-2xl shadow-[0_0_30px_rgba(0,255,255,0.3)] transition transform hover:scale-105 active:scale-95 border-2 border-cyan-500 text-cyan-400 hover:text-black">
+                        <span class="absolute top-0 left-0 w-full h-full bg-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+                        <span class="relative z-10 flex items-center justify-center gap-3">
+                            <i class="fas fa-dice"></i> 抽選スタート
+                        </span>
+                    </button>
+                </div>
+            `;
+            stage.appendChild(div);
+
+            document.getElementById('start-draw-btn').onclick = () => {
+                playThemeAnimation(shuffledThemes[currentPlayerIndex], current);
+            };
+        }
+
+        // --- GAME ANIMATIONS ---
+
+        function playThemeAnimation(theme, pair) {
+            const stage = document.getElementById('game-stage');
+            stage.innerHTML = '';
+            const { giver, receiver } = pair;
+
+            /* =========================================
+               1. LoL Accept
+            ========================================= */
+            if (theme === 'lol_accept') {
+                stage.className = "w-full h-full bg-black flex items-center justify-center relative bg-[url('https://lolstatic-a.akamaihd.net/frontpage/apps/prod/harbinger-l10-website/ja-jp/production/en-us/static/support-70094709405d76d47b59.jpg')] bg-cover border-[4px] border-[#c8aa6e]";
+                stage.innerHTML = `
+                    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+                    <div class="z-10 w-[90%] max-w-[500px] bg-[#1e2328] border-2 border-[#c8aa6e] p-8 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative pop-in">
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#1e2328] border border-[#c8aa6e] px-6 py-1 rounded-full">
+                            <span class="text-[#f0e6d2] text-xs font-bold tracking-widest">RANKED SOLO/DUO</span>
+                        </div>
+                        <h2 class="text-[#f0e6d2] text-3xl font-bold text-center mb-8 tracking-widest text-shadow-md">対戦が見つかりました</h2>
+                        
+                        <div class="flex flex-col items-center gap-4 mb-8">
+                            <div class="w-32 h-32 rounded-full border-4 border-[#0acbe6] flex items-center justify-center relative mb-4">
+                                <div class="absolute inset-0 border-t-4 border-[#0acbe6] rounded-full animate-spin"></div>
+                                <span class="text-[#f0e6d2] text-4xl font-russo">10</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center gap-4">
+                            <button id="decline-btn" class="w-32 py-3 border border-[#c8aa6e] text-[#c8aa6e] hover:bg-[#c8aa6e]/10 transition font-bold text-sm">拒否</button>
+                            <button id="accept-btn" class="w-32 py-3 bg-[#1e2328] border border-[#c8aa6e] text-[#0acbe6] hover:bg-[#0acbe6] hover:text-[#1e2328] transition font-bold text-sm shadow-[0_0_15px_#0acbe6] hover:shadow-[0_0_30px_#0acbe6]">承諾！</button>
+                        </div>
+                    </div>
+                `;
+                
+                const declineBtn = document.getElementById('decline-btn');
+                declineBtn.onmouseover = () => {
+                    // Escape Logic
+                    const x = (Math.random() - 0.5) * 300;
+                    const y = (Math.random() - 0.5) * 300;
+                    declineBtn.style.transform = `translate(${x}px, ${y}px)`;
+                    declineBtn.innerText = "逃げられない";
+                };
+
+                document.getElementById('accept-btn').onclick = () => {
+                    stage.innerHTML = `
+                        <div class="w-full h-full bg-[#091428] flex flex-col items-center justify-center font-sans fade-in">
+                            <h1 class="lol-gold font-cinzel text-5xl md:text-6xl mb-6 pop-in">CHAMPION SELECT</h1>
+                            <div class="w-[90%] max-w-2xl bg-[#1e2328]/90 border border-[#c8aa6e] p-4 h-64 overflow-y-auto mb-6 text-white text-sm font-mono shadow-2xl">
+                                <div class="text-yellow-500">System: サモナーズリフトへようこそ。</div>
+                                <div class="text-blue-300">Minion123 が入室しました。</div>
+                                <div class="text-green-400 font-bold">${giver} (You) が入室しました。</div>
+                                <div class="text-gray-400 mt-2">--- バンフェーズスキップ ---</div>
+                                <div class="text-red-400 mt-2 font-bold">${receiver}: <span class="text-white">ミッド譲って</span></div>
+                                <div class="text-red-400 font-bold">${receiver}: <span class="text-white">ミッド譲って</span></div>
+                                <div class="text-red-400 font-bold">${receiver}: <span class="text-white">プレゼントくれ or AFK</span></div>
+                                <div class="text-yellow-500 mt-4 border-t border-gray-600 pt-2">System: あなたの対面（ターゲット）が確定しました: <span class="text-xl font-bold text-cyan-400">${receiver}</span></div>
+                            </div>
+                            <button id="next-btn" class="lol-btn-style px-10 py-3 font-bold rounded shadow-lg transform transition hover:scale-105">試合開始 (次へ)</button>
+                        </div>
+                    `;
+                    document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                };
+            }
+
+            /* =========================================
+               2. LoL Ban/Pick
+            ========================================= */
+            else if (theme === 'lol_banpick') {
+                stage.className = "w-full h-full bg-[#091428] flex flex-col items-center pt-10 relative overflow-hidden font-sans";
+                stage.innerHTML = `
+                    <div class="absolute inset-0 bg-[url('https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-champ-select/global/default/images/background-party-video.webm')] opacity-30 bg-cover bg-center"></div>
+                    <div class="z-10 text-center w-full">
+                        <div class="text-4xl text-white font-bold mb-2 font-cinzel tracking-widest animate-pulse text-shadow-lg">BAN PHASE</div>
+                        <p class="text-cyan-400 mb-10 font-bold text-xl text-shadow-md">誰のプレゼントをBANしますか？</p>
+                        
+                        <!-- Ban Slots -->
+                        <div class="flex justify-center gap-4 mb-16 opacity-80">
+                             ${Array(5).fill(0).map(() => `<div class="w-12 h-12 md:w-16 md:h-16 bg-black border-2 border-gray-600 rounded-full shadow-inner"></div>`).join('')}
+                        </div>
+
+                        <!-- Big Ban Button -->
+                        <div class="relative group mx-auto w-40 h-40">
+                            <div class="absolute inset-0 bg-red-600 rounded-full blur opacity-20 group-hover:opacity-50 transition"></div>
+                            <div class="w-40 h-40 bg-gray-900 border-4 border-red-500 rounded-full flex items-center justify-center cursor-pointer hover:bg-red-900/30 transition shadow-2xl relative z-10" id="ban-btn">
+                                <i class="fas fa-ban text-6xl text-red-500 group-hover:scale-110 transition"></i>
+                            </div>
+                        </div>
+                        <p id="ban-msg" class="text-red-500 mt-6 font-bold text-xl h-8 text-shadow-sm"></p>
+                    </div>
+                `;
+                
+                const btn = document.getElementById('ban-btn');
+                let clicks = 0;
+                btn.onclick = () => {
+                    clicks++;
+                    const msgs = ["本当にBANしますか？", "後悔しませんか？", "サンタを敵に回しますよ？", "ERROR: サンタはBANできません"];
+                    
+                    if (clicks <= 3) {
+                        document.getElementById('ban-msg').innerText = msgs[clicks-1];
+                        btn.classList.add('shake');
+                        setTimeout(() => btn.classList.remove('shake'), 400);
+                    } else {
+                        document.getElementById('ban-msg').innerText = msgs[3];
+                        
+                        // Transition to Pick Screen
+                        setTimeout(() => {
+                            stage.innerHTML = `
+                                <div class="w-full h-full bg-[#091428] flex flex-col items-center justify-center fade-in relative font-sans">
+                                    <h2 class="text-white text-2xl font-bold mb-6 tracking-widest">SUMMONING...</h2>
+                                    
+                                    <!-- Card -->
+                                    <div class="w-72 h-[450px] border-[3px] border-[#c8aa6e] bg-gray-800 flex items-end relative overflow-hidden group shadow-[0_0_30px_rgba(0,0,0,0.8)] pop-in">
+                                        <!-- Fake Splash Art -->
+                                        <div class="absolute inset-0 bg-[url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gragas_0.jpg')] bg-cover bg-center transition transform group-hover:scale-110 duration-700"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                                        
+                                        <div class="p-6 relative z-10 w-full text-center">
+                                            <div class="text-[#c8aa6e] text-xs font-bold uppercase tracking-widest mb-1">CHAMPION</div>
+                                            <div class="text-white text-4xl font-bold font-cinzel mb-2 text-shadow-lg">${receiver}</div>
+                                            <div class="text-gray-400 text-xs italic">"プレゼント、待ってるぜ..."</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button id="next-btn" class="mt-10 lol-btn-style px-10 py-3 font-bold rounded shadow-lg transform transition hover:scale-105">確定 (CONFIRM)</button>
+                                </div>
+                            `;
+                            document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                        }, 1000);
+                    }
+                };
+            }
+
+            /* =========================================
+               3. LoL Victory
+            ========================================= */
+            else if (theme === 'lol_victory') {
+                stage.className = "w-full h-full bg-black flex items-center justify-center font-sans";
+                stage.innerHTML = `
+                    <div class="relative group cursor-pointer" id="nexus">
+                        <div class="absolute -inset-4 bg-blue-500 rounded-full blur-xl opacity-20 group-hover:opacity-40 transition"></div>
+                        <div class="w-64 h-64 bg-gradient-to-br from-blue-400 to-blue-600 rotate-45 border-8 border-blue-200 shadow-[0_0_50px_blue] group-hover:scale-105 transition duration-200 z-10 relative flex items-center justify-center">
+                            <span class="transform -rotate-45 text-white font-bold text-2xl text-center pointer-events-none drop-shadow-md">ネクサスを<br>破壊せよ</span>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('nexus').onclick = () => {
+                    const nexus = document.getElementById('nexus');
+                    nexus.classList.add('animate-ping'); // Simple explosion sim
+                    
+                    // Flash White
+                    const flash = document.createElement('div');
+                    flash.className = "absolute inset-0 bg-white z-50 fade-in";
+                    stage.appendChild(flash);
+                    
+                    setTimeout(() => {
+                        // Results Screen
+                        stage.className = "w-full h-full flex flex-col items-center justify-center bg-[#0a0a0c] relative";
+                        stage.innerHTML = `
+                            <div class="absolute inset-0 bg-[url('https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-postgame/global/default/victory-banner.png')] bg-cover opacity-50"></div>
+                            
+                            <h1 class="relative z-10 text-7xl md:text-9xl font-bold text-[#c8aa6e] font-cinzel animate-bounce mb-10 text-shadow-lg">VICTORY</h1>
+                            
+                            <div class="relative z-10 flex items-center gap-0 md:gap-8 bg-[#1e2328] border border-[#463714] p-8 rounded shadow-2xl pop-in" style="animation-delay: 0.5s">
+                                <div class="text-center px-6">
+                                    <div class="text-gray-400 text-xs uppercase mb-1">MVP PLAYER</div>
+                                    <div class="text-white text-3xl font-bold font-russo">${receiver}</div>
+                                    <div class="text-[#c8aa6e] text-sm mt-1">Damage: 99,999</div>
+                                </div>
+                                <div class="w-px h-16 bg-gray-600"></div>
+                                <div class="text-center px-6">
+                                    <div class="text-gray-400 text-xs uppercase mb-1">HONOR</div>
+                                    <div class="text-yellow-400 text-3xl"><i class="fas fa-heart"></i> GG <i class="fas fa-heart"></i></div>
+                                </div>
+                            </div>
+                            
+                            <button id="next-btn" class="relative z-10 mt-12 px-12 py-3 bg-[#0acbe6] text-[#091428] font-bold rounded hover:brightness-125 transition shadow-[0_0_20px_rgba(10,203,230,0.5)]">CONTINUE</button>
+                        `;
+                        document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                    }, 800);
+                };
+            }
+
+            /* =========================================
+               4. Rocket League
+            ========================================= */
+            else if (theme === 'rocket_league') {
+                stage.className = "w-full h-full bg-[#000d1a] flex flex-col items-center justify-center overflow-hidden relative font-russo";
+                stage.innerHTML = `
+                    <!-- Chat -->
+                    <div class="absolute top-10 left-10 text-white font-sans text-lg opacity-0 rl-chat pointer-events-none z-20 text-shadow-sm leading-relaxed">
+                        <span class="text-blue-400">[全員] You:</span> ナイスシュート！<br>
+                        <span class="text-orange-400">[全員] Opponent:</span> ナイスシュート！<br>
+                        <span class="text-orange-400">[全員] Opponent:</span> なんてセーブだ！
+                    </div>
+                    
+                    <div id="ball" class="w-40 h-40 bg-gray-200 rounded-full border-8 border-gray-400 flex items-center justify-center text-7xl shadow-[0_0_50px_rgba(255,255,255,0.5)] cursor-pointer hover:scale-110 transition z-10 relative group">
+                        ⚽
+                        <div class="absolute inset-0 rounded-full border-4 border-white opacity-0 group-hover:opacity-100 animate-ping"></div>
+                    </div>
+                    
+                    <div class="absolute bottom-20 text-orange-500 font-black text-6xl italic uppercase tracking-tighter text-shadow-lg animate-pulse">OVERTIME</div>
+                `;
+                
+                document.getElementById('ball').onclick = function() {
+                    // Ball shot animation
+                    this.style.transition = "all 0.4s ease-in";
+                    this.style.transform = "scale(0.1) translate(800px, -800px) rotate(1080deg)";
+                    this.style.opacity = "0";
+                    
+                    setTimeout(() => {
+                        stage.innerHTML = `
+                            <div class="w-full h-full flex flex-col items-center justify-center bg-orange-600 relative overflow-hidden font-black italic">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle,transparent_20%,#000_120%)]"></div>
+                                
+                                <div class="z-10 text-center transform -skew-x-12 animate-bounce">
+                                    <h1 class="text-8xl md:text-9xl text-white drop-shadow-[10px_10px_0_rgba(0,0,0,0.5)] mb-4">GOAL!!</h1>
+                                    <div class="bg-black/80 p-6 border-l-8 border-white inline-block">
+                                        <p class="text-blue-400 text-2xl uppercase mb-2">得点者 (TARGET)</p>
+                                        <p class="text-yellow-300 text-7xl uppercase tracking-tighter text-shadow-md">${receiver}</p>
+                                        <p class="text-white text-xl mt-4 font-sans not-italic">Ball Speed: 152 KPH</p>
+                                    </div>
+                                </div>
+                                
+                                <button id="next-btn" class="absolute bottom-10 right-10 text-white text-xl font-sans not-italic hover:text-gray-300 z-50 flex items-center gap-2">
+                                    リプレイをスキップ <i class="fas fa-forward"></i>
+                                </button>
+                            </div>
+                        `;
+                        document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                    }, 500);
+                };
+            }
+
+            /* =========================================
+               5. Phasmophobia
+            ========================================= */
+            else if (theme === 'phasmophobia') {
+                stage.className = "w-full h-full bg-[#050505] flex flex-col items-center justify-center font-mono relative phasmo-noise text-gray-300";
+                stage.innerHTML = `
+                    <div class="z-10 w-80 bg-[#151515] border-8 border-[#333] rounded-lg p-6 shadow-2xl transform rotate-1 relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-black px-2 text-xs text-gray-500">Tier 1</div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-green-500 font-bold tracking-widest text-lg">EMF READER</span>
+                            <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></div>
+                        </div>
+                        
+                        <!-- Lights -->
+                        <div class="flex space-x-2 h-8 w-full px-1 mb-8" id="emf-lights">
+                            <div class="flex-1 bg-[#2a2a2a] rounded shadow-inner transition-colors duration-100"></div>
+                            <div class="flex-1 bg-[#2a2a2a] rounded shadow-inner transition-colors duration-100"></div>
+                            <div class="flex-1 bg-[#2a2a2a] rounded shadow-inner transition-colors duration-100"></div>
+                            <div class="flex-1 bg-[#2a2a2a] rounded shadow-inner transition-colors duration-100"></div>
+                            <div class="flex-1 bg-[#2a2a2a] rounded shadow-inner transition-colors duration-100"></div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button id="spirit-btn" class="w-full text-white text-sm border border-gray-500 px-4 py-3 hover:bg-gray-700 transition font-bold uppercase">アピールしてください</button>
+                        </div>
+                    </div>
+                    
+                    <div id="ghost-text" class="text-5xl font-bold h-20 mt-10 text-center opacity-0 transition-opacity"></div>
+                `;
+                
+                document.getElementById('spirit-btn').onclick = () => {
+                    const lights = document.getElementById('emf-lights').children;
+                    const ghost = document.getElementById('ghost-text');
+                    let count = 0;
+                    
+                    // Random Activity
+                    const interval = setInterval(() => {
+                        // Reset
+                        for(let l of lights) l.style.backgroundColor = "#2a2a2a";
+                        
+                        // Random Level
+                        const lvl = Math.floor(Math.random() * 5);
+                        const colors = ["#4ade80", "#4ade80", "#facc15", "#fb923c", "#ef4444"];
+                        for(let i=0; i<=lvl; i++) lights[i].style.backgroundColor = colors[i];
+                        
+                        count++;
+                        if(count > 15) {
+                            clearInterval(interval);
+                            // Level 5 (Ghost Event)
+                            for(let i=0; i<5; i++) lights[i].style.backgroundColor = ["#4ade80", "#4ade80", "#facc15", "#fb923c", "#ef4444"][i];
+                            
+                            // Screen Flash
+                            stage.style.backgroundColor = "white";
+                            setTimeout(() => stage.style.backgroundColor = "#050505", 50);
+                            setTimeout(() => stage.style.backgroundColor = "white", 100);
+                            setTimeout(() => stage.style.backgroundColor = "#050505", 150);
+
+                            // Show Journal
+                            setTimeout(() => {
+                                stage.innerHTML = `
+                                    <div class="w-full h-full flex items-center justify-center bg-[#f3f4f6] text-black font-mono p-4 relative overflow-hidden">
+                                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/notebook.png')] opacity-50"></div>
+                                        
+                                        <div class="max-w-lg w-full bg-white shadow-2xl p-8 transform rotate-1 border-2 border-gray-300 relative z-10">
+                                            <h2 class="text-4xl font-bold border-b-4 border-black mb-6 pb-2 font-antique">調査ジャーナル</h2>
+                                            
+                                            <div class="flex items-start gap-6 mb-8">
+                                                <div class="w-32 h-32 border-4 border-black bg-gray-100 flex items-center justify-center">
+                                                    <i class="fas fa-ghost text-6xl opacity-20"></i>
+                                                </div>
+                                                <div class="flex-1">
+                                                    <p class="text-xl mb-2">ゴーストタイプ: <span class="font-bold text-red-700 decoration-2 underline">サンタ</span></p>
+                                                    <p class="text-xl mb-2">証拠1: <span class="font-bold">氷点下の気温</span></p>
+                                                    <p class="text-xl">証拠2: <span class="font-bold">プレゼントボックス</span></p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="bg-gray-100 border-2 border-black p-6 transform -rotate-1 shadow-inner">
+                                                <p class="text-gray-500 font-bold text-center text-sm mb-2">ターゲット特定</p>
+                                                <p class="text-5xl font-black text-center text-red-900 tracking-wider" style="font-family: 'Courier New', monospace;">${receiver}</p>
+                                            </div>
+                                            
+                                            <button id="next-btn" class="mt-8 w-full border-4 border-black py-3 text-xl hover:bg-black hover:text-white transition font-bold uppercase">ジャーナルを閉じる</button>
+                                        </div>
+                                    </div>
+                                `;
+                                document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                            }, 500);
+                        }
+                    }, 100);
+                };
+            }
+
+            /* =========================================
+               6. ProSeka
+            ========================================= */
+            else if (theme === 'proseka') {
+                stage.className = "w-full h-full bg-gradient-to-b from-[#321c45] to-[#000] flex items-center justify-center overflow-hidden relative font-rounded";
+                stage.innerHTML = `
+                    <!-- Lane -->
+                    <div class="absolute inset-0 flex justify-center perspective-[600px]">
+                        <div class="w-[360px] h-full border-x-4 border-white/30 relative transform-style-3d" id="lane">
+                            <div class="absolute top-0 left-0 w-full h-[2px] bg-cyan-400 shadow-[0_0_10px_cyan]"></div>
+                            <div class="absolute bottom-32 left-0 w-full h-[6px] bg-white shadow-[0_0_20px_white]"></div>
+                            
+                            <!-- Falling Note (Created dynamically later) -->
+                        </div>
+                    </div>
+                    
+                    <!-- Tap Button -->
+                    <div class="absolute bottom-12 z-20 w-32 h-32 rounded-full border-8 border-white bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-white font-black text-2xl cursor-pointer hover:scale-105 active:scale-95 transition shadow-[0_0_30px_pink]" id="tap-note">
+                        TAP!
+                    </div>
+                `;
+                
+                const btn = document.getElementById('tap-note');
+                
+                // Spawn note
+                setTimeout(() => {
+                    const note = document.createElement('div');
+                    note.className = "absolute top-[-50px] left-[10%] w-[80%] h-12 bg-gradient-to-b from-cyan-300 to-cyan-500 rounded border-2 border-white shadow-[0_0_20px_cyan] transition-all duration-[1200ms] linear";
+                    document.getElementById('lane').appendChild(note);
+                    
+                    // Animate falling
+                    setTimeout(() => { note.style.top = "80%"; }, 50);
+                    
+                    btn.onclick = () => {
+                        note.style.display = 'none'; // Hit
+                        
+                        // Effect
+                        stage.innerHTML += `
+                            <div class="absolute top-[70%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center pointer-events-none">
+                                <div class="text-yellow-300 font-black italic text-7xl animate-bounce drop-shadow-[0_0_15px_orange] text-outline">PERFECT</div>
+                                <div class="text-white font-bold text-3xl mt-2 animate-pulse text-shadow-md">COMBO 999</div>
+                            </div>
+                        `;
+
+                        // Transition to Result
+                        setTimeout(() => {
+                            stage.innerHTML = `
+                                <div class="w-full h-full bg-white flex flex-col items-center justify-center fade-in relative overflow-hidden font-rounded text-gray-800">
+                                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-50"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-br from-pink-100 to-cyan-100 opacity-80"></div>
+                                    
+                                    <div class="z-10 flex flex-col items-center w-full max-w-4xl transform skew-x-[-5deg]">
+                                        <div class="text-7xl font-black italic text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-cyan-500 mb-4 drop-shadow-sm leading-tight">FULL COMBO!!</div>
+                                        <div class="w-full bg-gray-800 h-1 mb-10"></div>
+                                        
+                                        <div class="flex flex-col md:flex-row items-center gap-8 bg-white p-8 shadow-2xl rounded-3xl border-4 border-pink-200 transform skew-x-[5deg]">
+                                            <div class="w-40 h-40 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center overflow-hidden border-2 border-gray-300">
+                                                <span class="text-6xl">🎁</span>
+                                            </div>
+                                            <div class="text-left">
+                                                <div class="text-gray-400 font-bold text-sm tracking-wider">SONG TITLE</div>
+                                                <div class="text-5xl font-black text-gray-800 mb-2">"GIFT FOR <span class="text-pink-500">${receiver}</span>"</div>
+                                                <div class="flex items-center gap-4 mt-4">
+                                                    <span class="bg-purple-600 text-white px-3 py-1 rounded-full font-bold text-sm">MASTER 33</span>
+                                                    <span class="text-pink-500 font-bold text-xl">ALL PERFECT</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button id="next-btn" class="mt-12 px-12 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-bold rounded-full shadow-xl transform skew-x-[5deg] hover:scale-105 transition text-xl">
+                                            次のライブへ
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                            document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                        }, 1500);
+                    };
+                }, 100);
+            }
+
+            /* =========================================
+               7. Mario Kart
+            ========================================= */
+            else if (theme === 'mariokart') {
+                stage.className = "w-full h-full bg-sky-400 flex items-center justify-center relative overflow-hidden font-sans";
+                stage.innerHTML = `
+                    <div class="w-full h-1/2 bg-[url('https://www.transparenttextures.com/patterns/checkered-light-emboss.png')] bg-green-500 absolute bottom-0 transform skew-y-2 origin-bottom-left border-t-8 border-green-700"></div>
+                    
+                    <div class="absolute top-20 w-full text-center z-0">
+                        <div class="text-6xl font-black italic text-transparent bg-clip-text bg-gradient-to-b from-yellow-300 to-yellow-600 text-outline-2 drop-shadow-xl animate-pulse">ファイナルラップ！</div>
+                    </div>
+
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-black/40 border-8 border-[#ffd700] rounded-3xl flex items-center justify-center cursor-pointer shadow-2xl mk-rainbow z-10 active:scale-95 transition" id="item-box">
+                        <div class="text-9xl text-white font-bold drop-shadow-md">?</div>
+                    </div>
+                    
+                    <div class="absolute top-1/2 right-10 transform -translate-y-1/2 text-white font-black text-6xl italic text-outline-2 hidden md:block">12th</div>
+                `;
+                
+                document.getElementById('item-box').onclick = function() {
+                    this.className = "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-black/60 border-8 border-[#ffd700] rounded-3xl flex items-center justify-center shadow-2xl mk-roulette z-10";
+                    let count = 0;
+                    const items = ["🍄", "🍌", "🐢", "⭐", "💣", "⚡", "🦑"];
+                    
+                    const interval = setInterval(() => {
+                        this.innerHTML = `<div class="text-8xl filter drop-shadow-lg">${items[count % items.length]}</div>`;
+                        count++;
+                        if(count > 30) {
+                            clearInterval(interval);
+                            this.classList.remove('mk-roulette');
+                            this.innerHTML = `<div class="text-9xl animate-bounce">🎁</div>`;
+                            this.style.background = "linear-gradient(45deg, gold, white, gold)";
+                            
+                            // Result Overlay
+                            const resultDiv = document.createElement('div');
+                            resultDiv.className = "absolute inset-0 flex flex-col items-center justify-center bg-black/70 z-50 fade-in";
+                            resultDiv.innerHTML = `
+                                <div class="text-yellow-300 font-black italic text-4xl mb-4 text-outline">GOAL!</div>
+                                <div class="bg-white border-4 border-black p-8 rounded-xl transform -skew-x-12 shadow-[10px_10px_0_rgba(0,0,0,0.5)]">
+                                    <p class="text-gray-500 font-bold text-center text-sm transform skew-x-12">ITEM SENT TO</p>
+                                    <p class="text-6xl font-black text-black text-center mt-2 transform skew-x-12">${receiver}</p>
+                                </div>
+                                <button id="next-btn" class="mt-12 px-8 py-4 bg-red-600 text-white font-bold rounded-full border-4 border-white shadow-xl hover:scale-110 transition">レース終了</button>
+                            `;
+                            stage.appendChild(resultDiv);
+                            document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                        }
+                    }, 60);
+                };
+            }
+
+            /* =========================================
+               8. Pokemon
+            ========================================= */
+            else if (theme === 'pokemon') {
+                stage.className = "w-full h-full bg-[#f8f8f8] flex flex-col items-center justify-center font-pixel text-black";
+                stage.innerHTML = `
+                    <div class="w-full max-w-3xl bg-white border-4 border-gray-700 rounded p-2 mb-8 text-center shadow-lg">
+                        <p class="text-xl md:text-2xl leading-loose py-4">あ！ 野生の <span class="text-red-600 font-bold">${giver}</span> が飛び出してきた！</p>
+                    </div>
+                    
+                    <div class="flex items-end justify-between w-full max-w-3xl px-8 h-64 mb-4">
+                        <!-- Opponent -->
+                        <div class="flex flex-col items-center">
+                             <div class="w-40 h-40 flex items-end justify-center"><span class="text-9xl animate-bounce">🎅</span></div>
+                             <div class="bg-[#e0e0e0] border-2 border-gray-600 rounded px-2 py-1 mt-2 shadow w-32 relative">
+                                <span class="text-xs font-bold">サンタ</span>
+                                <div class="w-full h-2 bg-gray-300 mt-1 border border-gray-500 rounded-full overflow-hidden"><div class="h-full w-full bg-green-500"></div></div>
+                             </div>
+                        </div>
+                        
+                        <!-- Player (Back) -->
+                        <div class="flex flex-col items-center mb-10">
+                             <div class="w-32 h-32 flex items-end justify-center"><i class="fas fa-user text-8xl text-blue-500"></i></div>
+                             <div class="bg-[#f0f0f0] border-2 border-gray-600 rounded px-4 py-2 shadow-md w-40">
+                                <span class="text-sm font-bold">あなた</span>
+                                <div class="text-right text-xs">Lv.99</div>
+                                <div class="w-full h-3 bg-gray-300 mt-1 border border-gray-500 rounded-full overflow-hidden"><div class="h-full w-full bg-green-500"></div></div>
+                                <div class="text-right text-xs mt-1">999/999</div>
+                             </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu -->
+                    <div class="w-full max-w-3xl border-4 border-gray-700 bg-white grid grid-cols-2 text-xl font-bold cursor-pointer shadow-xl rounded">
+                        <div class="p-6 hover:bg-gray-100 border-r border-b border-gray-300 flex items-center gap-2"><i class="fas fa-hand-rock"></i> たたかう</div>
+                        <div class="p-6 hover:bg-[#ffe4e1] border-b border-gray-300 flex items-center gap-2" id="bag-btn"><i class="fas fa-briefcase text-red-500"></i> バッグ</div>
+                        <div class="p-6 hover:bg-gray-100 border-r border-gray-300 flex items-center gap-2"><i class="fas fa-paw"></i> ポケモン</div>
+                        <div class="p-6 hover:bg-gray-100 flex items-center gap-2" onclick="alert('逃げられない！')"><i class="fas fa-running"></i> にげる</div>
+                    </div>
+                `;
+                
+                document.getElementById('bag-btn').onclick = () => {
+                    stage.innerHTML = `
+                        <div class="w-full h-full bg-black flex flex-col items-center justify-center font-pixel text-white fade-in p-4">
+                            <div class="w-full max-w-2xl bg-white text-black border-8 border-double border-gray-600 p-8 rounded text-center shadow-[0_0_0_4px_white] relative">
+                                <div class="absolute -top-4 -left-4 w-8 h-8 bg-gray-300 border-2 border-gray-600"></div>
+                                <div class="absolute -top-4 -right-4 w-8 h-8 bg-gray-300 border-2 border-gray-600"></div>
+                                <div class="absolute -bottom-4 -left-4 w-8 h-8 bg-gray-300 border-2 border-gray-600"></div>
+                                <div class="absolute -bottom-4 -right-4 w-8 h-8 bg-gray-300 border-2 border-gray-600"></div>
+
+                                <div class="w-24 h-24 mx-auto mb-6 animate-spin">
+                                    <div class="w-full h-full rounded-full border-8 border-black bg-white relative overflow-hidden flex items-center justify-center">
+                                        <div class="absolute top-0 w-full h-1/2 bg-red-600 border-b-4 border-black"></div>
+                                        <div class="w-6 h-6 bg-white border-4 border-black rounded-full z-10"></div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-xl mb-6 leading-loose">やったー！<br><span class="font-bold text-green-600">プレゼント</span> をつかまえた！</p>
+                                <p class="text-sm text-gray-600 mb-8">捕まえたプレゼントにニックネームをつけますか？</p>
+                                
+                                <div class="bg-[#f0f0f0] border-2 border-gray-500 p-4 mb-8 shadow-inner">
+                                    <p class="font-bold text-2xl tracking-widest text-center">${receiver}</p>
+                                </div>
+
+                                <div class="flex justify-center gap-4">
+                                    <button class="px-6 py-3 border-2 border-black hover:bg-gray-200" onclick="alert('名前は変更できません！')">はい</button>
+                                    <button id="pkmn-next" class="px-6 py-3 border-2 border-black bg-black text-white hover:bg-gray-800">いいえ</button>
+                                </div>
+                                <p class="text-xs mt-6 text-gray-400">※ ${receiver} のボックスに転送されました。</p>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('pkmn-next').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                };
+            }
+
+            /* =========================================
+               9. Shadowverse
+            ========================================= */
+            else if (theme === 'shadowverse') {
+                stage.className = "w-full h-full bg-[#1a0b2e] flex items-center justify-center relative overflow-hidden font-antique";
+                stage.innerHTML = `
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10 animate-[spin_60s_linear_infinite]"></div>
+                    
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="relative w-72 h-[450px] bg-gradient-to-br from-yellow-700 to-yellow-500 rounded-lg shadow-[0_0_50px_gold] border-4 border-yellow-200 cursor-pointer hover:scale-105 transition duration-300 flex items-center justify-center group" id="card-pack">
+                            <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition"></div>
+                            <div class="text-center text-white">
+                                <div class="mb-6"><i class="fas fa-dragon text-8xl drop-shadow-lg"></i></div>
+                                <h2 class="text-3xl font-bold border-b border-white/50 pb-2 mb-2">LEGENDARY</h2>
+                                <p class="text-sm tracking-widest">Card Pack</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 mt-8 animate-pulse">クリックしてパックを開封</p>
+                    </div>
+                `;
+                
+                document.getElementById('card-pack').onclick = function() {
+                    // Flash
+                    stage.innerHTML = `<div class="w-full h-full bg-white fade-in"></div>`;
+                    
+                    setTimeout(() => {
+                        stage.className = "w-full h-full bg-black flex items-center justify-center font-antique";
+                        stage.innerHTML = `
+                            <div class="relative pop-in">
+                                <div class="absolute -inset-20 bg-gradient-to-r from-purple-500 via-yellow-500 to-orange-500 opacity-50 blur-3xl animate-pulse"></div>
+                                
+                                <div class="relative w-80 h-[550px] bg-gray-900 border-[6px] border-yellow-500 rounded-xl flex flex-col items-center p-4 shadow-2xl overflow-hidden">
+                                    <!-- Header -->
+                                    <div class="flex justify-between w-full text-yellow-500 font-bold text-2xl mb-2 px-2">
+                                        <span>5</span><i class="fas fa-gem text-blue-400 text-sm"></i>
+                                    </div>
+                                    
+                                    <!-- Art -->
+                                    <div class="w-full h-48 bg-gray-800 mb-4 flex items-center justify-center overflow-hidden border-2 border-yellow-600 relative">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent z-10"></div>
+                                        <i class="fas fa-gift text-9xl text-white z-0"></i>
+                                    </div>
+                                    
+                                    <!-- Name -->
+                                    <div class="text-white text-3xl font-bold text-center mb-2 text-shadow-md border-b border-gray-600 w-full pb-2">${receiver}</div>
+                                    
+                                    <!-- Text -->
+                                    <div class="w-full text-left text-xs text-gray-300 leading-relaxed overflow-y-auto flex-1">
+                                        <span class="text-yellow-400 font-bold">[ファンファーレ]</span><br>
+                                        対象のプレイヤー1体に、5000円相当のプレゼントを与える。<br>
+                                        エンハンス 10: さらに「メリークリスマス」と発言する。
+                                        <br><br>
+                                        <span class="italic text-gray-500">"その贈り物は、聖夜の奇跡となる..."</span>
+                                    </div>
+                                    
+                                    <!-- Footer -->
+                                    <div class="mt-auto w-full flex justify-between text-white font-bold text-3xl px-4 py-2 bg-black/50 rounded-b">
+                                        <span class="text-blue-400">⚔️ 5</span><span class="text-red-400">🛡️ 5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="sv-next" class="absolute bottom-8 px-10 py-3 border border-white text-white hover:bg-white hover:text-black transition z-50 font-bold">デッキ確認 (次へ)</button>
+                        `;
+                        document.getElementById('sv-next').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                    }, 800);
+                };
+            }
+
+            /* =========================================
+               10. Elden Ring
+            ========================================= */
+            else if (theme === 'eldenring') {
+                stage.className = "w-full h-full bg-black flex flex-col items-center justify-center font-cinzel text-gray-300";
+                stage.innerHTML = `
+                    <div id="msg" class="text-2xl text-red-800 bg-black/80 px-10 py-2 border-t-2 border-b-2 border-red-900 opacity-0 transition duration-1000 mb-10">
+                        闇霊「<span class="font-bold">サンタ</span>」に侵入されました！
+                    </div>
+                    
+                    <div id="you-died" class="text-7xl md:text-9xl text-red-800 font-bold tracking-widest opacity-0 transform scale-110 transition duration-[3000ms] text-shadow-lg" style="font-family: serif;">YOU DIED</div>
+                    
+                    <div id="grace" class="hidden w-2 h-32 bg-yellow-200 blur-md rounded-full cursor-pointer relative mt-20 animate-pulse transition hover:scale-110">
+                        <div class="absolute bottom-0 -left-10 w-24 h-4 bg-yellow-500 blur-xl"></div>
+                        <p class="absolute -top-12 -left-20 w-60 text-center text-white text-lg drop-shadow-md">祝福に触れる</p>
+                    </div>
+                `;
+                
+                // Animation Sequence
+                setTimeout(() => document.getElementById('msg').classList.remove('opacity-0'), 500);
+                setTimeout(() => { 
+                    const died = document.getElementById('you-died');
+                    died.classList.remove('opacity-0'); 
+                    died.classList.remove('scale-110'); 
+                    died.classList.add('scale-100'); 
+                    document.getElementById('msg').classList.add('opacity-0'); 
+                }, 2500);
+                
+                setTimeout(() => { 
+                    document.getElementById('you-died').style.opacity = '0'; 
+                    document.getElementById('grace').classList.remove('hidden'); 
+                }, 6000);
+
+                document.getElementById('grace').onclick = () => {
+                    // Item Get UI
+                    stage.innerHTML = `
+                        <div class="w-full h-full bg-black flex flex-col items-center justify-center fade-in">
+                            <h1 class="text-5xl md:text-6xl text-[#c8aa6e] mb-20 border-b border-[#c8aa6e] pb-4 drop-shadow-md tracking-widest">GREAT ENEMY FELLED</h1>
+                            
+                            <div class="flex items-center gap-6 bg-[#1a1a1a]/90 border-t border-b border-[#c8aa6e] px-16 py-6 pop-in shadow-[0_0_30px_rgba(200,170,110,0.2)]">
+                                <div class="w-16 h-16 bg-[#2a2a2a] border border-[#555] flex items-center justify-center shadow-inner">
+                                    <i class="fas fa-gift text-3xl text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[#c8aa6e] text-sm uppercase tracking-wider mb-1">Key Item Obtained</div>
+                                    <div class="text-white text-3xl font-serif">遺灰：<span class="text-[#c8aa6e] font-bold">${receiver}</span></div>
+                                </div>
+                            </div>
+                            
+                            <button id="er-next" class="absolute bottom-12 px-10 py-2 border border-[#c8aa6e] text-[#c8aa6e] hover:bg-[#c8aa6e] hover:text-black transition z-50 font-serif text-lg">次へ進む</button>
+                        </div>
+                    `;
+                    document.getElementById('er-next').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                };
+            }
+
+            /* =========================================
+               11. UNO
+            ========================================= */
+            else if (theme === 'uno') {
+                stage.className = "w-full h-full bg-red-700 flex flex-col items-center justify-center relative overflow-hidden font-sans";
+                stage.innerHTML = `
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0"><div class="w-[600px] h-[600px] bg-red-600 rounded-full animate-pulse"></div></div>
+                    
+                    <div class="z-10 w-56 h-80 bg-black rounded-3xl border-8 border-white flex items-center justify-center transform hover:scale-110 transition duration-200 cursor-pointer shadow-2xl relative group" id="uno-card">
+                        <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 rounded-2xl transition"></div>
+                        <div class="w-48 h-72 bg-red-600 rounded-[3rem] transform rotate-45 flex items-center justify-center overflow-hidden shadow-inner">
+                            <span class="text-yellow-400 font-black text-8xl transform -rotate-45 italic drop-shadow-md text-outline">+4</span>
+                        </div>
+                        <div class="absolute top-4 left-4 text-white font-bold text-2xl">+4</div>
+                        <div class="absolute bottom-4 right-4 text-white font-bold text-2xl transform rotate-180">+4</div>
+                    </div>
+                    
+                    <p class="z-10 mt-10 text-white font-black text-4xl italic text-shadow-lg animate-bounce">ドロー４！</p>
+                `;
+                
+                document.getElementById('uno-card').onclick = function() {
+                    // Card Storm
+                    stage.innerHTML = `<div class="w-full h-full flex items-center justify-center bg-green-600 relative overflow-hidden" id="card-storm"></div>`;
+                    const storm = document.getElementById('card-storm');
+                    
+                    // Generate cards
+                    for(let i=0; i<15; i++) {
+                        setTimeout(() => {
+                            const card = document.createElement('div');
+                            card.className = "absolute w-32 h-48 bg-white rounded-xl border-2 border-gray-300 shadow-xl flex items-center justify-center font-black text-4xl select-none";
+                            card.style.left = Math.random() * 80 + 10 + "%";
+                            card.style.top = Math.random() * 80 + 10 + "%";
+                            card.style.transform = `rotate(${Math.random()*360}deg) scale(${0.5 + Math.random()})`;
+                            card.innerText = ["Skip", "Reverse", "+2", "Wild"][i%4];
+                            card.style.color = ["red", "blue", "green", "#eab308"][i%4];
+                            storm.appendChild(card);
+                        }, i * 50);
+                    }
+                    
+                    setTimeout(() => {
+                        // Final Reveal
+                        storm.innerHTML = `
+                            <div class="absolute inset-0 bg-black/40 z-0"></div>
+                            <div class="z-10 w-72 h-[450px] bg-black rounded-3xl border-8 border-white flex items-center justify-center animate-[spin_0.5s_ease-out] shadow-2xl relative">
+                                <div class="w-64 h-[400px] bg-gradient-to-br from-green-400 to-green-600 rounded-[4rem] transform rotate-45 flex flex-col items-center justify-center overflow-hidden text-center p-2 shadow-inner">
+                                    <span class="text-yellow-300 font-black text-5xl transform -rotate-45 italic drop-shadow-md leading-none mb-4 text-outline">WILD</span>
+                                    <span class="text-white font-black text-3xl transform -rotate-45 bg-black/20 px-4 py-2 rounded text-shadow-sm">${receiver}</span>
+                                </div>
+                            </div>
+                            <button id="uno-next" class="absolute bottom-10 px-10 py-4 bg-white text-green-700 font-black text-2xl rounded-full hover:scale-110 transition shadow-xl z-50">UNO!</button>
+                        `;
+                        document.getElementById('uno-next').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                    }, 1500);
+                };
+            }
+
+            /* =========================================
+               12. Puyo Puyo
+            ========================================= */
+            else if (theme === 'puyopuyo') {
+                stage.className = "w-full h-full bg-[#ffebf0] flex flex-col items-center justify-center relative overflow-hidden font-rounded text-gray-800";
+                stage.innerHTML = `
+                    <div class="absolute top-10 w-full text-center text-red-500 font-black text-5xl animate-bounce text-outline-white drop-shadow-md">12連鎖!</div>
+                    
+                    <!-- Characters/Voice -->
+                    <div class="absolute left-4 bottom-4 flex flex-col-reverse gap-2 z-10">
+                        <div class="bg-blue-500 px-6 py-2 text-white text-center rounded-full font-bold shadow-lg border-2 border-white">ファイヤー！</div>
+                        <div class="bg-blue-500 px-6 py-2 text-white text-center rounded-full font-bold shadow-lg border-2 border-white">アイスストーム！</div>
+                        <div class="bg-blue-500 px-6 py-2 text-white text-center rounded-full font-bold shadow-lg border-2 border-white">ダイアキュート！</div>
+                    </div>
+
+                    <div class="z-20 grid grid-cols-6 gap-1 border-4 border-gray-400 bg-white/80 p-2 cursor-pointer rounded-lg shadow-xl" id="puyo-field">
+                        ${Array(30).fill(0).map(() => {
+                            const colors = ["bg-red-500", "bg-blue-500", "bg-green-500", "bg-yellow-400", "bg-purple-500"];
+                            const c = colors[Math.floor(Math.random()*colors.length)];
+                            return `<div class="w-10 h-10 rounded-full ${c} border-2 border-black/10 shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.2)] flex items-center justify-center puyo-bounce text-white text-xs">●</div>`
+                        }).join('')}
+                    </div>
+                    <p class="mt-4 text-gray-500 font-bold animate-pulse">画面をクリック！</p>
+                `;
+                
+                document.getElementById('puyo-field').onclick = () => {
+                    document.getElementById('puyo-field').innerHTML = `<div class="col-span-6 py-10 text-center text-7xl font-black text-pink-500 animate-[ping_0.5s_ease-out] text-outline-white drop-shadow-xl">ばよえ～ん!</div>`;
+                    
+                    // Nuisance Puyo Rain
+                    const rain = document.createElement('div');
+                    rain.className = "absolute inset-0 pointer-events-none z-0";
+                    rain.innerHTML = `
+                        <div class="absolute top-20 left-1/4 text-gray-300 text-9xl animate-bounce">⚪</div>
+                        <div class="absolute top-40 right-1/4 text-gray-300 text-9xl animate-bounce" style="animation-delay:0.2s">⚪</div>
+                        <div class="absolute top-10 left-1/2 text-gray-300 text-9xl animate-bounce" style="animation-delay:0.4s">⚪</div>
+                    `;
+                    stage.appendChild(rain);
+
+                    setTimeout(() => {
+                        stage.innerHTML = `
+                            <div class="w-full h-full bg-[#ffebf0] flex flex-col items-center justify-center relative overflow-hidden font-rounded">
+                                <div class="relative z-10 text-center pop-in">
+                                    <div class="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-pink-500 to-purple-600 drop-shadow-lg mb-8 text-outline-white">全消し!</div>
+                                    
+                                    <div class="bg-white border-4 border-pink-400 p-8 rounded-[2rem] shadow-xl transform rotate-2 max-w-lg mx-auto">
+                                        <p class="text-2xl font-bold text-gray-500 mb-2">おじゃまぷよ送付先</p>
+                                        <p class="text-6xl font-black text-pink-500 tracking-wider">${receiver}</p>
+                                    </div>
+                                </div>
+                                <button id="next-btn" class="mt-12 px-10 py-4 bg-pink-500 text-white font-bold rounded-full shadow-lg hover:bg-pink-600 transition z-50 text-xl border-4 border-white">次へ (Next)</button>
+                            </div>
+                        `;
+                        document.getElementById('next-btn').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                    }, 1500);
+                };
+            }
+
+            /* =========================================
+               13. Discord
+            ========================================= */
+            else if (theme === 'discord') {
+                stage.className = "w-full h-full bg-[#202225] flex flex-col items-center justify-center text-white font-sans";
+                stage.innerHTML = `
+                    <div class="w-32 h-32 rounded-full bg-gray-700 mb-6 flex items-center justify-center overflow-hidden border-4 border-green-500 shadow-[0_0_20px_green] animate-pulse">
+                        <i class="fas fa-user-secret text-6xl text-gray-400"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">不明な発信者</h2>
+                    <p class="text-gray-400 mb-10 text-xl">ビデオ通話の着信中...</p>
+                    
+                    <div class="flex gap-16">
+                         <div class="flex flex-col items-center gap-3 group cursor-pointer hover:scale-110 transition">
+                            <div class="w-20 h-20 rounded-full bg-red-500 flex items-center justify-center shadow-lg"><i class="fas fa-phone-slash text-3xl"></i></div>
+                            <span class="text-sm text-gray-400">拒否</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 group cursor-pointer hover:scale-110 transition" id="answer-call">
+                            <div class="w-20 h-20 rounded-full bg-green-500 flex items-center justify-center shadow-lg animate-[bounce_1s_infinite]"><i class="fas fa-video text-3xl"></i></div>
+                            <span class="text-sm text-gray-400">応答</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Fake Audio Wave -->
+                    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex space-x-2 h-4 items-end">
+                        <div class="w-2 bg-gray-600 rounded animate-[pulse_1s_infinite]" style="height: 20%"></div>
+                        <div class="w-2 bg-gray-600 rounded animate-[pulse_1.2s_infinite]" style="height: 60%"></div>
+                        <div class="w-2 bg-gray-600 rounded animate-[pulse_0.8s_infinite]" style="height: 40%"></div>
+                    </div>
+                `;
+                
+                document.getElementById('answer-call').onclick = () => {
+                    stage.innerHTML = `
+                        <div class="w-full h-full flex flex-col bg-[#202225] fade-in">
+                            <!-- Video Grid -->
+                            <div class="flex-1 p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-black rounded-lg relative flex items-center justify-center border border-gray-700 shadow-lg">
+                                    <div class="w-24 h-24 rounded-full bg-gray-700 flex items-center justify-center"><i class="fas fa-user text-4xl text-gray-400"></i></div>
+                                    <div class="absolute bottom-4 left-4 bg-black/70 px-3 py-1 rounded text-white font-bold text-sm">${giver} (自分)</div>
+                                </div>
+                                <div class="bg-black rounded-lg relative flex items-center justify-center border-4 border-green-500 shadow-[0_0_20px_green] animate-pulse">
+                                    <div class="text-center pop-in">
+                                        <div class="w-32 h-32 rounded-full bg-indigo-500 mx-auto mb-4 flex items-center justify-center text-5xl border-4 border-white">🎁</div>
+                                        <h2 class="text-4xl font-bold text-white">${receiver}</h2>
+                                        <p class="text-green-400 font-mono mt-2">カメラオン</p>
+                                    </div>
+                                    <div class="absolute bottom-4 left-4 bg-black/70 px-3 py-1 rounded text-white font-bold text-sm">Target Camera</div>
+                                    <div class="absolute top-4 right-4 text-red-500 animate-pulse"><i class="fas fa-circle text-xs"></i> LIVE</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chat Area -->
+                            <div class="h-64 bg-[#2f3136] p-4 font-sans text-base shadow-inner flex flex-col justify-end">
+                                <div class="overflow-y-auto space-y-4">
+                                    <div class="flex items-center gap-2 mb-4 opacity-50">
+                                        <div class="h-px bg-gray-600 flex-1"></div>
+                                        <span class="text-gray-400 text-xs">今日</span>
+                                        <div class="h-px bg-gray-600 flex-1"></div>
+                                    </div>
+                                    
+                                    <!-- Spam -->
+                                    <div class="flex gap-4 group">
+                                        <div class="w-10 h-10 rounded-full bg-indigo-500 flex-shrink-0 flex items-center justify-center text-white font-bold text-xs">${receiver.charAt(0)}</div>
+                                        <div>
+                                            <div class="flex items-baseline gap-2">
+                                                <span class="font-bold text-white cursor-pointer hover:underline">${receiver}</span>
+                                                <span class="text-xs text-gray-400">今日 00:00</span>
+                                            </div>
+                                            <div class="text-gray-200">プレゼントくれｗ</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4 group">
+                                        <div class="w-10 h-10 rounded-full bg-indigo-500 flex-shrink-0 flex items-center justify-center text-white font-bold text-xs opacity-0 group-hover:opacity-100">${receiver.charAt(0)}</div>
+                                        <div>
+                                            <div class="text-gray-200">はよ</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4 group animate-pulse">
+                                        <div class="w-10 h-10 rounded-full bg-indigo-500 flex-shrink-0 flex items-center justify-center text-white font-bold text-xs opacity-0">${receiver.charAt(0)}</div>
+                                        <div>
+                                            <div class="text-gray-200 text-lg font-bold">プレゼントくれｗ <span class="text-blue-400 bg-blue-400/10 px-1 rounded cursor-pointer hover:bg-blue-400/20">@${giver}</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Controls -->
+                            <div class="bg-[#292b2f] p-4 flex justify-center items-center gap-4 border-t border-gray-700">
+                                <div class="bg-[#2f3136] p-3 rounded-full hover:bg-gray-600 cursor-pointer"><i class="fas fa-microphone"></i></div>
+                                <button id="disc-next" class="px-8 py-3 bg-red-500 hover:bg-red-600 rounded-full text-white font-bold transition shadow-lg">切断 (Disconnect)</button>
+                                <div class="bg-[#2f3136] p-3 rounded-full hover:bg-gray-600 cursor-pointer"><i class="fas fa-video"></i></div>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('disc-next').onclick = () => { currentPlayerIndex++; showNextPlayerScreen(); };
+                };
+            }
+        }
+
+        // --- RESULTS ---
+
+        function showFinalResults() {
+            const stage = document.getElementById('game-stage');
+            stage.className = "w-full h-full bg-gradient-to-br from-green-900 via-gray-900 to-red-900 flex flex-col items-center justify-center p-4 overflow-y-auto";
+            
+            let listHtml = shuffledPairs.map((pair, idx) => `
+                <div class="flex justify-between items-center bg-black/40 p-4 rounded-xl border border-white/10 hover:bg-white/10 transition transform hover:scale-[1.01]" style="animation: fadeIn 0.5s ease-out ${idx * 0.1}s backwards">
+                    <div class="flex items-center gap-4 w-5/12 justify-end">
+                        <span class="font-bold text-gray-200 text-lg md:text-xl">${pair.giver}</span>
+                        <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-lg shadow-inner">🎅</div>
+                    </div>
+                    
+                    <div class="w-2/12 text-center text-yellow-500 text-2xl animate-pulse">
+                        <i class="fas fa-angle-double-right"></i>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 w-5/12">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-lg shadow-lg text-black">🎁</div>
+                        <span class="font-bold text-yellow-300 text-2xl md:text-3xl drop-shadow-md">${pair.receiver}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            stage.innerHTML = `
+                <div class="w-full max-w-5xl bg-black/70 p-8 md:p-12 rounded-[2rem] backdrop-blur-xl border border-white/20 shadow-2xl my-10 relative overflow-hidden flex flex-col max-h-[90vh]">
+                    <!-- Header -->
+                    <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-green-500 via-yellow-500 to-red-500"></div>
+                    <div class="text-center mb-8 shrink-0">
+                        <h2 class="text-4xl md:text-6xl font-bold text-white font-cinzel tracking-widest text-shadow-lg mb-2">🎁 FINAL RESULTS 🎁</h2>
+                        <p class="text-gray-400">抽選結果一覧</p>
+                    </div>
+                    
+                    <!-- List -->
+                    <div class="space-y-3 overflow-y-auto custom-scroll pr-4 flex-1">
+                        ${listHtml}
+                    </div>
+                    
+                    <!-- Footer Button -->
+                    <div class="mt-8 flex justify-center shrink-0">
+                        <button onclick="closeGame()" class="group relative px-12 py-4 bg-red-600 hover:bg-red-500 text-white font-bold rounded-full shadow-[0_0_20px_rgba(220,38,38,0.5)] transition transform hover:scale-105 active:scale-95 border-4 border-red-800">
+                            <span class="text-xl flex items-center gap-3">
+                                <i class="fas fa-home"></i> ホームに戻る
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeGame() {
+            window.location.href = 'index.html';
+        }
+
+        // Boot
+        document.addEventListener('DOMContentLoaded', () => {
+            initGame();
+        });
+
+    </script>
+</body>
+</html>
